@@ -18,11 +18,19 @@ def string_to_html(input_str: str, title: str, output_path: Path) -> None:
         fp.write(template.render(code=input_str, title=title))
 
 
-def file_to_html(input_path: Path, title: str, output_path: Optional[Path]) -> None:
+def file_to_html(input_path: Path, title: str, output_path: Optional[Path]
+    ) ->None:
     """Write a Python script string to an HTML file template."""
-    output_path = output_path or input_path.with_suffix(".html")
-    with input_path.open("r") as fp:
-        string_to_html(fp.read(), title, output_path)
+    # Read the Python script content from the input file
+    with input_path.open("r", encoding="utf-8") as fp:
+        input_str = fp.read()
+    
+    # If no output path is provided, create one by changing the extension to .html
+    if output_path is None:
+        output_path = input_path.with_suffix(".html")
+    
+    # Use the existing string_to_html function to write the HTML
+    string_to_html(input_str, title, output_path)
 
 
 def create_project(
